@@ -1,0 +1,57 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(~/.ssh/**)",
+      "Read(~/.aws/**)",
+      "Read(~/.azure/**)",
+      "Read(~/.config/gcloud/**)",
+      "Read(~/.config/solana/**)",
+      "Read(~/.config/gh/**)",
+      "Read(~/.cargo/credentials.toml)",
+      "Read(~/.codex/auth.json)",
+      "Read(~/.git-credentials)",
+      "Read(~/.npmrc)",
+      "Read(~/.pypirc)",
+      "Read(~/.netrc)",
+      "Read(~/.gnupg/**)",
+      "Read(~/.kube/**)",
+      "Read(~/.docker/**)",
+      "Read(**/.env)",
+      "Read(**/.env.*)",
+      "Read(~/**/.env)",
+      "Read(~/**/.env.*)",
+      "Read(~/**/.envrc)",
+      "Read(~/**/*.sec)",
+      "Read(~/**/*keypair*.json)",
+      "Read(~/**/*.pem)",
+      "Read(~/**/*.key)",
+      "Read(~/**/*.p12)",
+      "Read(~/**/*.pfx)"
+    ],
+    "ask": [
+      "Bash",
+      "Edit(~/.claude/settings*.json)",
+      "Edit(~/.claude/CLAUDE.md)",
+      "Edit(~/.claude/hooks/**)",
+      "Edit(**/.claude/settings*.json)",
+      "ShareOnboardingGuide",
+      "RemoteTrigger",
+      "mcp__claude-artifacts",
+      "mcp__claude_ai_Claude_Docs",
+      "mcp__claude_ai_Claude_Data",
+      "mcp__claude_ai_Claude_Fleets"
+    ]
+  },
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$HOME/.claude/hooks/block_secrets.py\""
+          }
+        ]
+      }
+    ]
+  }
+}
